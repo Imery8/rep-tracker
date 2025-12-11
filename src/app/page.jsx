@@ -7,6 +7,8 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faRotateRight } from "@fortawesome/free-solid-svg-icons";
 import { supabase } from "./utils/supabaseClient";
 import { useAuth } from "./utils/AuthContext";
+import { getPlatformClass } from "./utils/platformDetection";
+import { usePlatformDetection } from "./utils/platformDetectionHook";
 
 const daysOfWeek = [
   "Monday",
@@ -21,6 +23,7 @@ const daysOfWeek = [
 export default function Home() {
   const { user, loading } = useAuth();
   const router = useRouter();
+  const { isIOS, isReady } = usePlatformDetection();
   const [completed, setCompleted] = useState({});
   const [workouts, setWorkouts] = useState([]);
   const [workoutsByDay, setWorkoutsByDay] = useState({});
@@ -213,11 +216,23 @@ export default function Home() {
   }
 
   return (
-    <div className="max-w-xl mx-auto p-4">
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold text-center flex-1">Workout Tracker</h1>
+    <div className={getPlatformClass(
+      "max-w-xl mx-auto p-4", // Web version
+      "max-w-xl mx-auto p-4 ios-safe-area" // iOS version with safe area
+    )}>
+      <div className={getPlatformClass(
+        "flex items-center justify-between mb-6", // Web version
+        "flex items-center justify-between mb-6 ios-padding-top" // iOS version with extra top padding
+      )}>
+        <h1 className={getPlatformClass(
+          "text-2xl font-bold text-center flex-1", // Web version
+          "text-2xl font-bold text-center flex-1 ios-text" // iOS version with adjusted font
+        )}>Workout Tracker</h1>
         <button
-          className="ml-4 px-4 py-2 bg-gray-900 rounded hover:bg-gray-800 text-sm font-semibold flex items-center justify-center"
+          className={getPlatformClass(
+            "ml-4 px-4 py-2 bg-gray-900 rounded hover:bg-gray-800 text-sm font-semibold flex items-center justify-center", // Web version
+            "ml-4 px-4 py-2 bg-gray-900 rounded hover:bg-gray-800 text-sm font-semibold flex items-center justify-center ios-button" // iOS version with button adjustments
+          )}
           onClick={handleReset}
           disabled={completedLoading}
           aria-label="Reset"
@@ -226,18 +241,22 @@ export default function Home() {
         </button>
       </div>
       {workoutsLoading || completedLoading || progressLoading ? (
-        <div className="text-center text-gray-500 mt-10">
-          Loading workouts...
-        </div>
+        <div className="text-center text-gray-500 mt-10">Loading workouts...</div>
       ) : (
-        <ul className="space-y-4">
+        <ul className={getPlatformClass(
+          "space-y-4", // Web version
+          "space-y-4 ios-spacing" // iOS version with adjusted spacing
+        )}>
           {daysOfWeek.map((day) => {
             const workout = workoutsByDay[day];
             const isCompleted = !!completed[day];
             const isInProgress = !!workoutProgress[day];
             
             return (
-              <li key={day} className="flex items-center justify-between border rounded p-4">
+              <li key={day} className={getPlatformClass(
+                "flex items-center justify-between border rounded p-4", // Web version
+                "flex items-center justify-between border rounded p-4 ios-list-item ios-border ios-shadow" // iOS version with list item adjustments
+              )}>
                 <div className="flex flex-col gap-1">
                   <div className="flex items-center gap-3">
                     <input
@@ -245,18 +264,30 @@ export default function Home() {
                       checked={isCompleted}
                       onChange={() => handleCheckbox(day)}
                       disabled={completedLoading}
-                      className="w-5 h-5 accent-green-500"
+                      className={getPlatformClass(
+                        "w-5 h-5 accent-green-500", // Web version
+                        "w-6 h-6 accent-green-500" // iOS version with larger touch target
+                      )}
                     />
-                    <span className="text-lg font-medium">{day}</span>
+                    <span className={getPlatformClass(
+                      "text-lg font-medium", // Web version
+                      "text-lg font-medium ios-text" // iOS version with adjusted font
+                    )}>{day}</span>
                   </div>
-                  <span className="text-sm text-gray-500 ml-8">
+                  <span className={getPlatformClass(
+                    "text-sm text-gray-500 ml-8", // Web version
+                    "text-sm text-gray-500 ml-8 ios-text" // iOS version with adjusted font
+                  )}>
                     {workout ? `Workout: ${workout.name}` : "No workout assigned"}
                   </span>
                 </div>
                 <div className="flex gap-2">
                   {isCompleted ? (
                     <button
-                      className="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 disabled:bg-gray-800"
+                      className={getPlatformClass(
+                        "bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 disabled:bg-gray-800", // Web version
+                        "bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 disabled:bg-gray-800 ios-button" // iOS version with button adjustments
+                      )}
                       disabled
                     >
                       Completed
@@ -265,13 +296,19 @@ export default function Home() {
                     isInProgress ? (
                       <>
                         <button
-                          className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 text-sm transition-colors"
+                          className={getPlatformClass(
+                            "bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 text-sm transition-colors", // Web version
+                            "bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 text-sm transition-colors ios-button ios-animation" // iOS version with button and animation adjustments
+                          )}
                           onClick={() => handleResume(day)}
                         >
                           Resume
                         </button>
                         <button
-                          className="bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700 text-sm transition-colors"
+                          className={getPlatformClass(
+                            "bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700 text-sm transition-colors", // Web version
+                            "bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700 text-sm transition-colors ios-button ios-animation" // iOS version with button and animation adjustments
+                          )}
                           onClick={() => handleRestart(day)}
                         >
                           Restart
@@ -279,7 +316,10 @@ export default function Home() {
                       </>
                     ) : (
                       <button
-                        className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
+                        className={getPlatformClass(
+                          "bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700", // Web version
+                          "bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 ios-button ios-animation" // iOS version with button and animation adjustments
+                        )}
                         onClick={() => handleStart(day)}
                       >
                         Start
@@ -287,7 +327,10 @@ export default function Home() {
                     )
                   ) : (
                     <button
-                      className="bg-gray-400 text-white px-4 py-2 rounded cursor-not-allowed"
+                      className={getPlatformClass(
+                        "bg-gray-400 text-white px-4 py-2 rounded cursor-not-allowed", // Web version
+                        "bg-gray-400 text-white px-4 py-2 rounded cursor-not-allowed ios-button" // iOS version with button adjustments
+                      )}
                       disabled
                     >
                       No Workout

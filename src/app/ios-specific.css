@@ -1,0 +1,108 @@
+/* iOS-specific styles for Rep Tracker */
+
+/* Safe area handling for iOS devices */
+.ios-container {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* iOS-specific navbar adjustments */
+.ios-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: white;
+  z-index: 50;
+  padding-top: calc(env(safe-area-inset-top) + 1rem);
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* iOS-specific button adjustments */
+.ios-button {
+  /* iOS buttons often need more padding for touch targets */
+  min-height: 44px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  /* iOS-style button appearance */
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* iOS-specific input adjustments */
+.ios-input {
+  /* iOS inputs often need specific styling */
+  min-height: 44px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  /* Prevent zoom on focus */
+  font-size: 16px;
+}
+
+/* iOS-specific navigation adjustments */
+.ios-nav {
+  /* Account for status bar and safe areas */
+  padding-top: calc(env(safe-area-inset-top) + 44px);
+}
+
+/* iOS-specific modal adjustments */
+.ios-modal {
+  /* iOS modals often need specific positioning */
+  position: fixed;
+  top: env(safe-area-inset-top);
+  left: env(safe-area-inset-left);
+  right: env(safe-area-inset-right);
+  bottom: env(safe-area-inset-bottom);
+}
+
+/* iOS-specific list adjustments */
+.ios-list-item {
+  /* iOS list items often need specific touch targets */
+  min-height: 44px;
+  padding: 12px 16px;
+}
+
+/* iOS-specific spacing adjustments */
+.ios-spacing {
+  /* iOS often needs different spacing */
+  margin: 8px 0;
+  padding: 8px 0;
+}
+
+/* iOS-specific font adjustments */
+.ios-text {
+  /* iOS often needs different font sizes */
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+/* iOS-specific color adjustments */
+.ios-theme {
+  /* iOS-specific color scheme adjustments */
+  --ios-background: #f2f2f7;
+  --ios-foreground: #000000;
+  --ios-accent: #007aff;
+}
+
+/* iOS-specific animation adjustments */
+.ios-animation {
+  /* iOS-specific animation timing */
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* iOS-specific shadow adjustments */
+.ios-shadow {
+  /* iOS-specific shadow styling */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* iOS-specific border adjustments */
+.ios-border {
+  /* iOS-specific border styling */
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+} 
